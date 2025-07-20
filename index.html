@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BreakOff - Homeless Resource Connection</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-home"></i>
+                    <span>BreakOff</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#resources" class="nav-link">Find Resources</a></li>
+                    <li><a href="#provide" class="nav-link">Provide Help</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Connecting People to Hope</h1>
+                <p>BreakOff bridges the gap between homeless individuals and available resources, making it easier for everyone to help and be helped.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showSection('resources')">Find Resources</button>
+                    <button class="btn btn-secondary" onclick="showSection('provide')">Provide Help</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section id="resources" class="section">
+            <div class="container">
+                <h2>Find Resources</h2>
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="locationSearch" placeholder="Enter your location...">
+                        <button class="btn btn-primary" onclick="searchResources()">Search</button>
+                    </div>
+                    <div class="filter-options">
+                        <select id="resourceType">
+                            <option value="all">All Resources</option>
+                            <option value="shelter">Shelter</option>
+                            <option value="food">Food</option>
+                            <option value="medical">Medical Care</option>
+                            <option value="employment">Employment</option>
+                            <option value="mental-health">Mental Health</option>
+                            <option value="legal">Legal Aid</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="resourceResults" class="resource-grid">
+                    <!-- Resources will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Provide Help Section -->
+        <section id="provide" class="section">
+            <div class="container">
+                <h2>Provide Help</h2>
+                <div class="provide-options">
+                    <div class="option-card">
+                        <i class="fas fa-building"></i>
+                        <h3>Organizations</h3>
+                        <p>Register your organization to list available services and resources.</p>
+                        <button class="btn btn-primary" onclick="showForm('organization')">Register Organization</button>
+                    </div>
+                    <div class="option-card">
+                        <i class="fas fa-user"></i>
+                        <h3>Individuals</h3>
+                        <p>Offer direct help, donations, or volunteer services.</p>
+                        <button class="btn btn-primary" onclick="showForm('individual')">Offer Help</button>
+                    </div>
+                    <div class="option-card">
+                        <i class="fas fa-store"></i>
+                        <h3>Businesses</h3>
+                        <p>Partner with us to provide employment opportunities or services.</p>
+                        <button class="btn btn-primary" onclick="showForm('business')">Partner With Us</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="container">
+                <h2>About BreakOff</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>BreakOff is a comprehensive platform designed to solve the communication gap in homeless assistance. We provide clear, accessible information about:</p>
+                        <ul>
+                            <li><strong>Where:</strong> Exact locations of resources and services</li>
+                            <li><strong>When:</strong> Operating hours and availability</li>
+                            <li><strong>How Much:</strong> Costs, if any, and what's free</li>
+                            <li><strong>Who:</strong> Contact information and eligibility requirements</li>
+                        </ul>
+                        <p>Our mission is to save time for both those seeking help and those providing it, creating efficient connections that lead to real solutions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Forms -->
+    <div id="formModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="formContainer">
+                <!-- Forms will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 BreakOff. Making a difference, one connection at a time.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
